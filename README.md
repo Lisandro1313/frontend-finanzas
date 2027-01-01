@@ -1,46 +1,39 @@
-# Frontend Dashboard Finanzas
+# 📊 Dashboard Finanzas
 
-Frontend desarrollado con React + Vite + Sass + Recharts para la gestión de ventas y gastos.
+Panel para registrar ventas y gastos, y ver el balance de un período.
 
-## 🚀 Tecnologías
+![Resumen con datos de ejemplo](docs/captura.png)
 
-- React 18
-- Vite
-- Sass
-- Recharts
-- Axios
+## Qué hace
 
-## 📦 Instalación
+- **Resumen:** total de ventas, gastos y balance, con un gráfico de la evolución.
+- **Ventas y gastos:** alta, edición y baja de registros.
+- **Filtro** por día, semana, mes o año.
+- **Registro e inicio de sesión** de usuarios.
+
+## Las tres partes
+
+| Repositorio | Qué hace | Puerto |
+|---|---|---|
+| **frontend-finanzas** (este) | La pantalla | 3000 |
+| [backend-finanzas-sequelize](https://github.com/Lisandro1313/backend-finanzas-sequelize) | Ventas, gastos y datos del gráfico | 3001 |
+| [backend-auth-drizzle](https://github.com/Lisandro1313/backend-auth-drizzle) | Registro e inicio de sesión | 3002 |
+
+Las dos API comparten una base PostgreSQL.
+
+## Tecnologías
+
+React 18, Vite, Sass y Recharts. Las API usan Node.js, Express y PostgreSQL.
+
+## Cómo correrlo
+
+Primero levantá las dos API (cada una lo explica en su README). Después:
 
 ```bash
 npm install
-```
-
-## 🏃 Desarrollo
-
-```bash
 npm run dev
 ```
 
-La aplicación estará disponible en `http://localhost:3000`
+Abrí http://localhost:3000. Si las API están en otra dirección, definí `VITE_API_FINANZAS_URL` y `VITE_API_AUTH_URL`.
 
-## 🔧 Configuración
-
-Asegúrate de que los microservices estén corriendo:
-
-- Backend Finanzas: `http://localhost:3001`
-- Backend Auth: `http://localhost:3002`
-
-## ✨ Funcionalidades
-
-- Login y registro de usuarios
-- Dashboard con resumen financiero
-- Gráfico de evolución de ventas y gastos
-- Gestión de ventas (crear, editar, eliminar)
-- Gestión de gastos (crear, editar, eliminar)
-- Filtros por período (día, semana, mes, año)
-- Autenticación con JWT
-
-## 📱 Responsive
-
-La aplicación es completamente responsive y funciona en dispositivos móviles.
+> Es una demostración: no está pensada para guardar datos reales.
