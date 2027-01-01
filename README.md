@@ -1,39 +1,89 @@
-# 📊 Dashboard Finanzas
+# Libro de caja — web client
 
-Panel para registrar ventas y gastos, y ver el balance de un período.
+A cash book for small businesses: write down sales and expenses, and see how the month closes. This is the **web client** of a three-part full stack app.
 
-![Resumen con datos de ejemplo](docs/captura.png)
+![Monthly summary with sample data](docs/resumen.png)
 
-## Qué hace
+## How the three parts fit together
 
-- **Resumen:** total de ventas, gastos y balance, con un gráfico de la evolución.
-- **Ventas y gastos:** alta, edición y baja de registros.
-- **Filtro** por día, semana, mes o año.
-- **Registro e inicio de sesión** de usuarios.
+```mermaid
+flowchart LR
+  web["frontend-finanzas<br/>React · port 3000"]
+  auth["backend-auth-drizzle<br/>TypeScript, Drizzle · port 3002"]
+  fin["backend-finanzas-sequelize<br/>Express, Sequelize · port 3001"]
+  db[("PostgreSQL")]
+  web -- "1 · email and password" --> auth
+  auth -- "2 · signed token" --> web
+  web -- "3 · token on every request" --> fin
+  auth --> db
+  fin --> db
+```
 
-## Las tres partes
+| Repository | Responsibility |
+|---|---|
+| **frontend-finanzas** (this one) | Everything the person sees. Also holds the `docker-compose.yml` for the whole app |
+| [backend-auth-drizzle](https://github.com/Lisandro1313/backend-auth-drizzle) | Accounts, passwords and signed session tokens |
+| [backend-finanzas-sequelize](https://github.com/Lisandro1313/backend-finanzas-sequelize) | Sales, expenses and monthly totals |
 
-| Repositorio | Qué hace | Puerto |
-|---|---|---|
-| **frontend-finanzas** (este) | La pantalla | 3000 |
-| [backend-finanzas-sequelize](https://github.com/Lisandro1313/backend-finanzas-sequelize) | Ventas, gastos y datos del gráfico | 3001 |
-| [backend-auth-drizzle](https://github.com/Lisandro1313/backend-auth-drizzle) | Registro e inicio de sesión | 3002 |
+Both services share `JWT_SECRET`: one signs the token, the other verifies it without calling the first.
 
-Las dos API comparten una base PostgreSQL.
+## Run everything
 
-## Tecnologías
+You need Docker and Node.js 20.19 or newer. Clone the three repositories side by side:
 
-React 18, Vite, Sass y Recharts. Las API usan Node.js, Express y PostgreSQL.
+```bash
+git clone https://github.com/Lisandro1313/backend-auth-drizzle.git
+git clone https://github.com/Lisandro1313/backend-finanzas-sequelize.git
+git clone https://github.com/Lisandro1313/frontend-finanzas.git
+cd frontend-finanzas
+```
 
-## Cómo correrlo
+Create the secret, then start the database and both services:
 
-Primero levantá las dos API (cada una lo explica en su README). Después:
+```bash
+echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
+docker compose up --build --wait
+```
+
+Start the web client and open http://localhost:3000:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrí http://localhost:3000. Si las API están en otra dirección, definí `VITE_API_FINANZAS_URL` y `VITE_API_AUTH_URL`.
+`docker compose down` stops it and keeps the data; add `-v` to delete the data too. All variables are described in [.env.example](.env.example).
 
-> Es una demostración: no está pensada para guardar datos reales.
+## What it does
+
+- Sign up, sign in, and a clear message when the session expires
+- Record, edit and delete sales and expenses, typing amounts as `1500`, `1.500` or `1.500,50`
+- Monthly summary: totals, balance and a day-by-day chart
+- Spending and income by category; tap one to see its movements
+- Loading, empty and error states, with retry
+
+![Summary, categories and form on a phone](docs/celular.png)
+
+## Design decisions
+
+- **The client never adds up money.** Amounts travel as text (`"1500.50"`) and totals come from the API, so there are no floating point errors on screen.
+- **Dates are plain days** (`2026-12-31`), never timestamps, so a movement does not jump to another day because of the time zone.
+- **One file talks to the APIs** (`src/api.js`). Components only see data or an error message.
+- **The token is kept in `localStorage`.** It is simple and works across domains, but a script injected in the page could read it. A strict Content Security Policy (`vercel.json`) lowers that risk; an `HttpOnly` cookie would be the next step.
+
+## Code map
+
+| Path | Contents |
+|---|---|
+| `src/App.jsx` | Session: signed in or not |
+| `src/components/Panel.jsx` | Selected month, data loading and sections |
+| `src/components/FormularioMovimiento.jsx` | Create, edit and delete |
+| `src/api.js` | HTTP requests |
+| `src/formato.js` | Amounts and dates, covered by `tests/` |
+
+```bash
+npm test        # amounts and dates
+npm run build
+```
+
+Built with React 18, Vite, Sass and Recharts.

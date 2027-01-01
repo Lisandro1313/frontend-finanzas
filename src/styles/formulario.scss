@@ -1,0 +1,112 @@
+// En el celular sube desde abajo; en pantallas grandes queda centrado.
+.formulario {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  color: var(--tinta);
+  background: var(--hoja);
+  border: 0;
+  border-radius: 12px 12px 0 0;
+
+  &::backdrop {
+    background: rgb(23 33 28 / 55%);
+  }
+
+  @media (min-width: 560px) {
+    width: 480px;
+    margin: auto;
+    border-radius: 10px;
+  }
+
+  form {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+}
+
+.formulario-tipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--borde-campo);
+  border-radius: 6px;
+
+  input {
+    position: absolute;
+    width: 1px;
+    min-height: 0;
+    height: 1px;
+    opacity: 0;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  :checked + span {
+    color: #fff;
+    background: var(--ventas);
+  }
+
+  .gastos :checked + span {
+    background: var(--gastos);
+  }
+
+  :focus-visible + span {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+}
+
+.formulario-monto {
+  > span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 2rem;
+    border-bottom: 2px solid var(--tinta);
+
+    &:focus-within {
+      border-color: var(--foco);
+      box-shadow: 0 2px 0 var(--foco);
+    }
+  }
+
+  input {
+    min-height: 60px;
+    padding: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    border: 0;
+    outline: 0;
+  }
+}
+
+.formulario-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.formulario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+
+  .boton-peligro {
+    margin-right: auto;
+  }
+}

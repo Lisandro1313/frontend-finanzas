@@ -1,0 +1,56 @@
+.ingreso {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  min-height: 100dvh;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 5rem;
+  }
+}
+
+.ingreso-presentacion {
+  h1 {
+    font-size: clamp(2.6rem, 12vw, 5rem);
+    font-weight: 800;
+    font-stretch: 115%;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    max-width: 34ch;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    color: var(--tinta-suave);
+    font-size: 1.05rem;
+    // Doble raya: en un libro contable marca el total final.
+    border-top: 4px double var(--tinta);
+  }
+}
+
+.ingreso-formulario {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--hoja);
+  border: 1px solid var(--renglon);
+  border-radius: 8px;
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .ayuda {
+    margin-top: -0.6rem;
+  }
+}
+
+.ingreso-cambio {
+  font-size: 0.95rem;
+}

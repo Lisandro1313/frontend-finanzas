@@ -1,0 +1,70 @@
+.categorias {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.grupo {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--tinta);
+  }
+
+  .ayuda {
+    padding-top: 0.75rem;
+  }
+
+  li button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8.5rem, auto);
+    gap: 0.35rem 1rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.85rem 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--renglon);
+
+    &:hover {
+      background: var(--hoja);
+    }
+  }
+}
+
+.grupo-monto {
+  text-align: right;
+  font-weight: 600;
+}
+
+.grupo-barra {
+  height: 8px;
+  background: #e0e8e2;
+
+  i {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    background: var(--ventas);
+
+    .gastos & {
+      background: var(--gastos);
+    }
+  }
+}
+
+.grupo-porcentaje {
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}

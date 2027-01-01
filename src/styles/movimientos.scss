@@ -1,0 +1,101 @@
+.lista {
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--tinta);
+}
+
+.lista-titulos {
+  display: none;
+}
+
+.renglon {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--renglon);
+
+  &:hover {
+    background: var(--hoja);
+  }
+}
+
+.renglon-fecha {
+  color: var(--tinta-suave);
+}
+
+.renglon-detalle {
+  overflow-wrap: anywhere;
+
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+  }
+}
+
+.renglon-monto {
+  position: relative;
+  text-align: right;
+  font-weight: 600;
+  color: #a93a12;
+
+  .ventas & {
+    color: #0b6349;
+  }
+}
+
+@media (min-width: 800px) {
+  .lista-titulos,
+  .renglon {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) 11rem 11rem;
+    gap: 1rem;
+    padding-inline: 0.75rem;
+  }
+
+  .lista-titulos {
+    padding-block: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+    border-bottom: 1px solid var(--tinta);
+
+    span:nth-child(n + 3) {
+      text-align: right;
+    }
+  }
+
+  // Los gastos van en la cuarta columna; las ventas, en la tercera.
+  .gastos .renglon-monto {
+    grid-column: 4;
+  }
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+
+  p {
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 800px) {
+    grid-template-columns: 14rem 14rem auto;
+    justify-content: start;
+
+    p {
+      padding: 0 0 0.75rem 0.5rem;
+    }
+  }
+}

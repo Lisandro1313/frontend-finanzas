@@ -1,0 +1,62 @@
+.cargando {
+  padding-top: 0.5rem;
+}
+
+.cargando-renglon {
+  height: 3.5rem;
+  border-bottom: 1px solid var(--renglon);
+
+  &::before {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 0.9rem;
+    background: var(--renglon);
+    border-radius: 3px;
+    transform: translateY(1.3rem);
+    animation: latido 1.4s ease-in-out infinite alternate;
+  }
+
+  &:nth-child(odd)::before {
+    width: 42%;
+  }
+}
+
+@keyframes latido {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando-renglon::before {
+    animation: none;
+  }
+}
+
+.espera {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.mensaje {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--tinta);
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  p {
+    max-width: 42ch;
+    color: var(--tinta-suave);
+  }
+
+  .boton {
+    margin-top: 0.75rem;
+  }
+}

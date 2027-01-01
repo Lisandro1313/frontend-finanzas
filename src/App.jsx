@@ -1,55 +1,40 @@
-import { useState, useEffect } from 'react'
-import Login from './components/Login'
-import Dashboard from './components/Dashboard'
-import './styles/App.scss'
+import { useCallback, useEffect, useState } from 'react'
+import { obtenerUsuario } from './api'
+import Ingreso from './components/Ingreso'
+import Panel from './components/Panel'
 
 function App() {
-  const [token, setToken] = useState(localStorage.getItem('token'))
-  const [user, setUser] = useState(null)
+  const [token, setToken] = useState(() => localStorage.getItem('token'))
+  const [usuario, setUsuario] = useState(null)
+  const [aviso, setAviso] = useState('')
 
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem('token', token)
-      fetchUserData()
-    } else {
-      localStorage.removeItem('token')
-      setUser(null)
-    }
-  }, [token])
-
-  const fetchUserData = async () => {
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_AUTH_URL || 'http://localhost:3002'}/auth/me`, {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      })
-      if (response.ok) {
-        const data = await response.json()
-        setUser(data.usuario)
-      } else {
-        setToken(null)
-      }
-    } catch (error) {
-      console.error('Error fetching user:', error)
-      setToken(null)
-    }
+  const entrar = (nuevoToken, nuevoUsuario) => {
+    localStorage.setItem('token', nuevoToken)
+    setAviso('')
+    setUsuario(nuevoUsuario)
+    setToken(nuevoToken)
   }
 
-  const handleLogout = () => {
+  const salir = useCallback((motivo = '') => {
+    localStorage.removeItem('token')
+    setAviso(motivo)
+    setUsuario(null)
     setToken(null)
-    setUser(null)
-  }
+  }, [])
 
-  if (!token) {
-    return <Login onLoginSuccess={setToken} />
-  }
+  // Al recargar la página queda el token, pero hay que volver a pedir el nombre.
+  useEffect(() => {
+    if (!token || usuario) return
+    obtenerUsuario(token)
+      .then(setUsuario)
+      .catch((error) => {
+        // Solo se cierra la sesión si la API rechazó el token, no por un corte de red.
+        if (error.status === 401) salir('Tu sesión venció. Volvé a ingresar.')
+      })
+  }, [token, usuario, salir])
 
-  return (
-    <div className="app">
-      <Dashboard user={user} onLogout={handleLogout} />
-    </div>
-  )
+  if (!token) return <Ingreso aviso={aviso} onEntrar={entrar} />
+  return <Panel token={token} usuario={usuario} onSalir={salir} />
 }
 
 export default App

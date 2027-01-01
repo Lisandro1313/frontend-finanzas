@@ -1,0 +1,146 @@
+// Lo que recibe el foco con el teclado no queda tapado por la barra de abajo.
+html {
+  scroll-padding-bottom: 5rem;
+}
+
+.panel-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+}
+
+.marca {
+  font-weight: 800;
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+}
+
+.panel-cuenta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  font-size: 0.95rem;
+
+  span {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--tinta-suave);
+  }
+}
+
+// En el celular las secciones van abajo, al alcance del pulgar.
+.panel-vistas {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--hoja);
+  border-top: 1px solid var(--renglon);
+
+  button {
+    min-height: 56px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    border-top: 3px solid transparent;
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-current] {
+      color: var(--tinta);
+      border-color: var(--tinta);
+    }
+  }
+
+  @media (min-width: 800px) {
+    position: static;
+    display: flex;
+    gap: 1.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    button {
+      min-height: 44px;
+      font-size: 1rem;
+      border-top: 0;
+      border-bottom: 3px solid transparent;
+    }
+  }
+}
+
+.panel-contenido {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 7rem;
+
+  @media (min-width: 800px) {
+    padding: 2rem 1.25rem 4rem;
+  }
+}
+
+.panel-mes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+
+  // En el celular el título ocupa su renglón y los botones comparten el de abajo.
+  h1 {
+    flex-basis: 100%;
+    font-size: clamp(1.8rem, 8.6vw, 4rem);
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+
+    span {
+      font-weight: 400;
+      color: var(--tinta-suave);
+    }
+
+    @media (min-width: 800px) {
+      flex-basis: auto;
+    }
+  }
+}
+
+.panel-flechas {
+  display: flex;
+  gap: 0.4rem;
+
+  button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 6px;
+
+    &:hover {
+      background: var(--hoja);
+    }
+  }
+}
+
+.panel-anotar {
+  flex: 1;
+
+  @media (min-width: 800px) {
+    flex: none;
+    margin-left: auto;
+    padding: 0 2rem;
+  }
+}

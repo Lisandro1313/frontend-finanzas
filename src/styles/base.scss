@@ -1,0 +1,167 @@
+:root {
+  --papel: #f3f6f2;
+  --hoja: #ffffff;
+  --tinta: #17211c;
+  --tinta-suave: #55635b;
+  --renglon: #cfdad2;
+  --borde-campo: #7d8d84;
+  --ventas: #0f7d5c;
+  --gastos: #c2491d;
+  --foco: #1d4ed8;
+
+  color-scheme: light;
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+// 16px como mínimo: con menos, iOS hace zoom al tocar el campo.
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  background: var(--hoja);
+  border: 1px solid var(--borde-campo);
+  border-radius: 6px;
+}
+
+.boton {
+  min-height: 46px;
+  padding: 0 1.25rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--tinta);
+  border: 1px solid var(--tinta);
+  border-radius: 6px;
+
+  &:hover:not(:disabled) {
+    background: #2e3d35;
+  }
+}
+
+.boton-suave {
+  color: var(--tinta);
+  background: transparent;
+  border-color: var(--borde-campo);
+
+  &:hover:not(:disabled) {
+    background: var(--papel);
+  }
+}
+
+.boton-peligro {
+  color: #a93a12;
+  background: transparent;
+  border-color: #a93a12;
+
+  &:hover:not(:disabled) {
+    color: #fff;
+    background: #a93a12;
+  }
+}
+
+.enlace {
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ayuda {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.error,
+.aviso {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  background: #fbe9e2;
+  border-left: 4px solid var(--gastos);
+}
+
+.aviso {
+  background: #e6ece8;
+  border-color: var(--tinta);
+}
+
+.marca-ventas,
+.marca-gastos {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.5rem;
+  background: var(--ventas);
+}
+
+.marca-gastos {
+  background: var(--gastos);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

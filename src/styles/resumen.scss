@@ -1,0 +1,78 @@
+.resumen {
+  display: grid;
+  gap: 2rem;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+    gap: 4rem;
+  }
+}
+
+.cuenta {
+  font-variant-numeric: tabular-nums;
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--renglon);
+  }
+
+  dd {
+    margin-left: auto;
+    font-size: 1.15rem;
+  }
+
+  // Raya simple arriba y doble abajo: así se cierra una suma en un libro contable.
+  .cuenta-balance {
+    border-top: 2px solid var(--tinta);
+    border-bottom: 6px double var(--tinta);
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+  }
+}
+
+// El alto queda reservado para que la página no salte al cargar el gráfico.
+.grafico {
+  min-width: 0;
+  min-height: 260px;
+
+  figcaption {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+.grafico-detalle {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--hoja);
+  border: 1px solid var(--tinta);
+  border-radius: 6px;
+}
+
+.ultimos {
+  margin-top: 2.5rem;
+}
+
+.ultimos-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
